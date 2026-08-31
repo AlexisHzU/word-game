@@ -1,14 +1,11 @@
 import { Text, View } from "react-native";
 
-
-
-export default function Contrarreloj(){
-    
+export default function Records(){
     
     
     return(
         <View>
-            <Text>Hola</Text>
+            <Text>hola</Text>
         </View>
     )
 }

@@ -1,6 +1,5 @@
 
 import * as SQLite from "expo-sqlite";
-import { random_num } from "./random.js";
 //import words from "../functions/backup/words.json";
 
 //TABLE NAMES IS ENGLISH AND SPANISH (Equal form you need traduce words to palabras for SPANISH lenguage)
@@ -34,7 +33,7 @@ export function create_table_WORDS(){
 export function get_words(lenguage, letters, words){
     let id = db.getAllSync(`SELECT id FROM ${lenguage} ORDER BY id DESC LIMIT 1`)
     var obj = id[0]
-    const random = random_num(obj["id"])
+    const random = Math.floor(Math.random() * obj["id"])
     
     let row = db.getAllSync(`SELECT id, ${letters}, ${words} FROM ${lenguage} WHERE id = ${random}`)
     row = row[0]
