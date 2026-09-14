@@ -9,7 +9,6 @@ export default function Bomb(){
     const {config, set_config} = useContext(config_context)
     const config_bm = config["bomb"]
     
-    
     const correct  = (valor) => {
         set_correcto(valor)
     }
