@@ -1,13 +1,14 @@
 import { View, Text, Pressable } from "react-native";
 import { useEffect, useState, useContext } from "react";
 
-
-import Game from "../../src/components/game.jsx";
-import { config_context } from "../../src/context/context.jsx";
+import Game from "@/src/components/game.jsx";
+import { config_context } from "@/src/context/context.jsx";
+import { style } from "@/src/style/global.jsx";
+import Router_button from "@/src/components/router_button.jsx";
 
 export default function Bomb(){
     const {config, set_config} = useContext(config_context)
-    const config_bm = config["bomb"]
+    const config_bm = config["bomba de tiempo"]
     
     const correct  = (valor) => {
         set_correcto(valor)
@@ -53,16 +54,18 @@ export default function Bomb(){
     }, [bomb])
     
     return(
-        <View style={{ margin: 25 }}>
-            <View>
-                <Text>La bomba explotara en: {cronometro}</Text>
-                <Text>Acertados: {contador}</Text>
+        <View style={style.main_menu}>
+            <View style={{...style.content, gap: "35%"}}>
+                <Text style={{...style.text, backgroundColor: "red", width: "35%"}}>{cronometro}</Text>
+                <View style={{ width: "30%"}}>
+                    <Router_button 
+                    Text_router={"/"}
+                    url_img={"volver"}
+                    />
+                </View>
             </View>
-            
-            
-            <View>
-                <Game is_correct={correct}/>
-            </View>
+            <Text style={{...style.text, width: "72%", top: 10, backgroundColor: "green"}}>Puntos: {contador}</Text>
+            <Game is_correct={correct}/>
             
             {bomb == true ? 
             <View>

@@ -1,46 +1,54 @@
-import { View, Text } from "react-native";
+import { View, Text, Image } from "react-native";
+import { useState } from "react";
 import Router_button   from "../src/components/router_button.jsx";
 
+import Loading from "../src/components/loading.jsx";
+import { style } from "../src/style/global.jsx";
+
 export default function Home(){
-    
+    const logo = require("../assets/imgs_buttons/logo.png")
     return(
-        <View style={{margin: "30"}}>
-            <Text>Hola chavales</Text>
-            <Router_button 
-            Text_button={"Clasico"}
-            Text_router={"./modes/classic"}
-            /> 
-            
-            <Router_button 
-            Text_button={"Contrarreloj"}
-            Text_router={"./modes/contrarreloj"}
+        <View style={style.main_menu}>
+            <Image
+            source={logo}
+            style={{ width: '100%', height: "15%"}}
+            resizeMode="contain"
             />
             
-            <Router_button 
-            Text_button={"Supervivencia"}
-            Text_router={"./modes/supervivencia"}
-            />
+            <View style={{flex: 1, flexDirection: "row"}}>
+                <Router_button 
+                Text_router={"./modes/classic"}
+                url_img={"clasico"}
+                /> 
+                
+                <Router_button 
+                Text_router={"./modes/contrarreloj"}
+                url_img={"contrarreloj"}
+                />
+            </View>
             
-            <Router_button 
-            Text_button={"Palabra Bomba"}
-            Text_router={"./modes/bomb"}
-            />
+            <View style={{flex: 1, flexDirection: "row"}}>
+                <Router_button 
+                Text_router={"./modes/supervivencia"}
+                url_img={"supervivencia"}
+                />
+                <Router_button 
+                Text_router={"./modes/bomb"}
+                url_img={"bomb"}
+                />
+            </View>
             
-            <Router_button 
-            Text_button={"Records"}
-            Text_router={"/records"}
-            />
-            
-            <Router_button 
-            Text_button={"Opciones"}
-            Text_router={"/opciones"}
-            />
-            
-            <Router_button 
-            Text_button={"Politicas de privacidad"}
-            Text_router={"/pp"}
-            />
-            
+            <View style={{flex: 1, flexDirection: "row"}}>
+                <Router_button 
+                Text_router={"./modes/ultima_letra"}
+                url_img={"ultima"}
+                />
+                
+                <Router_button 
+                Text_router={"/opciones"}
+                url_img={"opciones"}
+                />
+            </View>
         </View>
     )
 }

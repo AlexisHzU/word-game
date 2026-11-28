@@ -8,9 +8,12 @@ export async function save(key, value){
 export async function read(key, value){
     const data = await async_storage.getItem(key)
     if (data == null){
-        return true
+        return null
     }else {
         return JSON.parse(data)
     }
 }
 
+export async function delete_item(key, value){
+    const data = await async_storage.setItem();
+}

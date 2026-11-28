@@ -2,9 +2,11 @@
 import { Text, View } from "react-native";
 import { useEffect, useState, useContext } from "react";
 
-import Game from "../../src/components/game.jsx";
-import { config_context } from "../../src/context/context.jsx"
+import Game from "@/src/components/game.jsx";
+import Router_button from "@/src/components/router_button";
 
+import { config_context } from "@/src/context/context.jsx"
+import { style } from "@/src/style/global.jsx";
 
 export default function Supervivencia(){
     //configuraciones de la partida del jugador (context)
@@ -30,17 +32,22 @@ export default function Supervivencia(){
     },[correcto])
     
     return(
-        <View style={{margin: 25}}>
-            <View>
-                <Text>Vidas: {vidas}</Text>
-                <Text>Llevas {rondas} acertadas</Text>
-                <Text>Victoria {cantidad}</Text>
+        <View style={style.main_menu}>
+            <View style={style.content}>
+                    <Text style={{...style.text, backgroundColor: "red"}}>Puntos: {rondas}</Text>
+                <View style={{ width: "30%"}}>
+                    <Router_button 
+                    Text_router={"/"}
+                    url_img={"volver"}
+                    />
+                </View>
+            </View>
+            <View style={style.content}>
+                <Text style={{...style.text, fontSize: 32, width: "45%", top: 10, backgroundColor: "green"}}>Meta: {cantidad}</Text>
+                <Text style={{...style.text, fontSize: 32, width: "45%", top: 10, backgroundColor: "green"}}>Vidas: {vidas}</Text>
             </View>
             
-            <View>
-                <Game is_correct={correct}/>
-            </View>
-            
+            <Game is_correct={correct}/>
             {vidas === 0 ?
                 <View>
                     <Text>Haz perdido puto malo</Text>

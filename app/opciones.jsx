@@ -1,11 +1,15 @@
 
-import { Text, View, TextInput, Pressable } from "react-native";
+import { Text, View, TextInput, Pressable, ScrollView } from "react-native";
 import { useEffect, useState, useContext, useRef } from "react";
+import { useRouter } from "expo-router";
 
-import { save, read } from "../src/functions/async_storage.js";
-import { config_context } from "../src/context/context.jsx";
+import { save, read } from "@/src/functions/async_storage.js";
+import { config_context } from "@/src/context/context.jsx";
+import { style } from "@/src/style/global.jsx";
+import Router_button from "@/src/components/router_button.jsx";
 
 export default function Opciones(){
+    const Router = useRouter();
     const {config, set_config} = useContext(config_context)
     
     const capitalizar = (word) => {
@@ -40,19 +44,22 @@ export default function Opciones(){
     }, [safe])
     
     return(
-        <View style={{margin: 25}}>
-            <Text>Configuracion de los juegos</Text>
-            <View>
+        <ScrollView style={{ ...style.main_menu }} contentContainerStyle={{ paddingBottom: 50 }}>
+            <View style={{ gap: "0.5%"}}>
+                <Text style={{...style.text}}>Configuracion de los juegos</Text>
                 {Object.keys(config).map((key) => (
-                    <View key={key}>
+                    <View style={{...style.text, paddingBottom: 5}} key={key}>
                         {/*titulos de cada modo */}
-                        <Text>{capitalizar(key)}</Text>
+                        <Text style={style.text_content}>{capitalizar(key)}</Text>
                         {/*segundo map para recorrer las cantidades de los juegos */}
                         {Object.keys(config[key]).map((son) => (
                             <View key={son}>
-                                <Text>{capitalizar(son)}: {config[key][son]}</Text>
+                                <Text style={{...style.text_content, textAlign: "left"}}>
+                                    {capitalizar(son)}: {config[key][son]}
+                                </Text>
                                 
-                                <TextInput 
+                                <TextInput
+                                style={{...style.input, fontSize: 16, alignSelf: "center"}}
                                 onSubmitEditing={(e) => {
                                     //reemplaza cualquier signo, text, para evitar errores
                                     var numero = Number(
@@ -77,8 +84,15 @@ export default function Opciones(){
                         
                     </View>
                 ))}
-                
+                {/*VOLVER AL MENU */}
+                <View style={{flex:1, paddingLeft: 6, paddingRight: 6}}>
+                    <Pressable onPress={() => Router.push("/")}>
+                        <View>
+                            <Text style={style.text}>VOLVER</Text>
+                        </View>
+                    </Pressable>
+                </View>
             </View>
-        </View>
+    </ScrollView>
     )
 }

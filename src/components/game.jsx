@@ -1,14 +1,24 @@
 
+import { useSQLiteContext } from "expo-sqlite";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { get_words } from "../functions/gestor_sql.js";
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { style } from "../style/global.jsx";
 
 export default function Classic({ is_correct }){
-    //Obtiene y establece toda la infomacion al pasar a la sigte ronda
-    const get_items = () => {
-        const data = get_words("spanish", "letras", "palabras");
-        set_letter(data["letras"])
-        set_words(data["palabras"])
+    const db = useSQLiteContext();
+    
+    const set_all_words = () => {
+        const row = db.getFirstSync(`
+        SELECT letras, palabras
+        FROM diccionario
+        ORDER BY RANDOM()
+        LIMIT 1
+        `);
+        
+        row["palabras"] = JSON.parse(row["palabras"]);
+        set_letter(row["letras"])
+        set_words(row["palabras"])
     }
     
     const [word, set_words] = useState([]);
@@ -21,13 +31,14 @@ export default function Classic({ is_correct }){
     const input_focus = useRef(null);
     
     useEffect(() => {
-        get_items()
+        //Obtiene y establece toda la infomacion al pasar a la sigte ronda
+        set_all_words();
     }, [])
     
     //verifica que la palabra exista en el SQL de las letras
     useEffect(() => {
         //manda al padre si es correcto o no :)
-        is_correct(correct)
+        is_correct(correct, text)
         
         if (submit){
             if (word.includes(text)){
@@ -37,11 +48,15 @@ export default function Classic({ is_correct }){
             }
         }
         set_submit(false)
+        set_reset(true)
     }, [submit])
     
     //Reinicia el juego para iniciar la sigte ronda.
     useEffect(() => {
-        get_items()
+        //Obtiene y establece toda la infomacion al pasar a la sigte ronda
+        set_all_words();
+        
+        //START AGAIN THE GAME
         set_text("")
         set_submit(false)
         set_correct(null)
@@ -52,12 +67,9 @@ export default function Classic({ is_correct }){
     }, [reset])
     
     return(
-        <View style={{margin: 30}}>
-            <View>
-                <Text>Las letras son: {letter}</Text>
-            </View>
-            <View>
-                <Text>Palabra para ganar es: {word[0]}</Text>
+        <View style={style.main_menu}>
+            <View style={{ paddingBottom: "10%" }}>
+                <Text style={{...style.text, width: "40%", alignSelf: "center"}}>{letter}</Text>
             </View>
             
             <TextInput 
@@ -66,37 +78,15 @@ export default function Classic({ is_correct }){
             value={text}
             onSubmitEditing={() => {
             set_text(text.toLowerCase())
-            set_submit(true)}}
+            set_submit(true)}
+            }
             ref={input_focus}
             
+            style={style.input}
             autoCorrect={false}
             spellCheck={false}
             autoFocus={true}
             />
-            
-            {correct == true ? 
-                <View>
-                    <Text>HAZ ACERTADO OSTIA TIO :D</Text>
-                    
-                    <Pressable onPress={() => {set_reset(true)}}>
-                        <View>
-                            <Text>Siguiente</Text>
-                        </View>
-                    </Pressable>
-                </View>
-            :null}
-            
-            {correct == false ? 
-                <View>
-                    <Text>INCORRECTOOOOOO VAYA MALO</Text>
-                    
-                    <Pressable onPress={() => {set_reset(true)}}>
-                        <View>
-                            <Text>Siguiente</Text>
-                        </View>
-                    </Pressable>
-                </View>
-            :null}
         </View>
     )
 }
